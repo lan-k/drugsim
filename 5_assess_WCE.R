@@ -505,11 +505,11 @@ run_full_simulation <- function(
 # Test run
 # ------------------------------------------------------------
 
-results_test <- run_full_simulation(
-  reps = 10
-)
+# results_test <- run_full_simulation(
+#   reps = 10
+# )
 
 # Full study
-# results <- run_full_simulation(reps = 500)
+results <- run_full_simulation(reps = 500)
 
 
