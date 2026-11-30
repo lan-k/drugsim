@@ -16,8 +16,13 @@
 # WCE SIMULATION USING PermAlgo
 # ============================================================
 
+rm(list=ls())
+
+
 library(PermAlgo)
 library(survival)
+
+
 
 # ------------------------------------------------------------
 # A. Generate prescription histories

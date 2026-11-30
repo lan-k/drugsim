@@ -116,9 +116,9 @@ run_simulation_study <- function(
 # ------------------------------------------------------------
 
 # Start with 10 replications to test the code
-validation_results <- run_simulation_study(
-  reps = 10
-)
+# validation_results <- run_simulation_study(
+#   reps = 10
+# )
 
 # For the full study, use:
-# validation_results <- run_simulation_study(reps = 500)
+validation_results <- run_simulation_study(reps = 500)
