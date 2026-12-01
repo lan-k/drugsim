@@ -2,9 +2,9 @@
 # candidate_cutoffs <- seq(30, 180, by = 15)
 
 # 5. Summarise investigations 1–5
-
-library(dplyr)
 source("5_assess_WCE.R")
+library(dplyr)
+
 
 # ------------------------------------------------------------
 # Summary by simulation scenario
@@ -93,7 +93,8 @@ simulation_summary <- results %>%
   )
 
 simulation_summary
-
+summary(simulation_summary$HR_bias)
+summary(simulation_summary$HR_RMSE)
 
 # 6. Investigate how performance changes with cutoff and HR
 

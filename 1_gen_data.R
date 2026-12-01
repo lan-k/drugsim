@@ -6,6 +6,8 @@ source("0_drugsim.R")
 # Factorial simulation design
 # ------------------------------------------------------------
 
+hrlist = c(1.01, 1.5, 2.0, 2.5)
+
 simulation_design <- expand.grid(
   
   cutoff = c(30, 60, 90, 180),
@@ -16,12 +18,7 @@ simulation_design <- expand.grid(
     "exponential"
   ),
   
-  drug_hr = c(
-    1.00,
-    1.02,
-    1.05,
-    1.10
-  ),
+  drug_hr = hrlist,
   
   stringsAsFactors = FALSE
 )

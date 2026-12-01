@@ -1,7 +1,7 @@
 ## Still to do: modify to use the optimised WCE code
 source("1_gen_data.R")
 
-library(WCE)
+library(WCEopt)
 library(survival)
 
 
@@ -28,7 +28,7 @@ fit_wce_grid <- function(
     
     fit <- tryCatch(
       
-      WCE::WCE(
+      WCEopt::WCE(
         data = dat,
         analysis = "Cox",
         nknots = nknots,
@@ -306,7 +306,7 @@ analyse_wce_replication <- function(
   estimated_hr <- tryCatch({
     
     as.numeric(
-      WCE::HR.WCE(
+      WCEopt::HR.WCE(
         grid$best_fit,
         vecnum = rep(1, selected_cutoff),
         vecdenom = rep(0, selected_cutoff)
@@ -319,7 +319,7 @@ analyse_wce_replication <- function(
   estimated_hr_true_cutoff <- tryCatch({
     
     as.numeric(
-      WCE::HR.WCE(
+      WCEopt::HR.WCE(
         true_fit,
         vecnum = rep(1, true_cutoff),
         vecdenom = rep(0, true_cutoff)
@@ -505,11 +505,12 @@ run_full_simulation <- function(
 # Test run
 # ------------------------------------------------------------
 
-# results_test <- run_full_simulation(
-#   reps = 10
-# )
+results_test <- run_full_simulation(
+  reps = 200
+)
+results = results_test
 
 # Full study
-results <- run_full_simulation(reps = 500)
+# results <- run_full_simulation(reps = 500)
 
 
