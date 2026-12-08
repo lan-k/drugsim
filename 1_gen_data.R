@@ -6,11 +6,12 @@ source("0_drugsim.R")
 # Factorial simulation design
 # ------------------------------------------------------------
 
-hrlist = c(1.01, 1.5, 2.0, 2.5)
+hrlist = c(1.2, 1.5, 2.0, 2.5, 3.0)
+cutoff_list = c(30, 60, 90, 120, 180, 360)
 
 simulation_design <- expand.grid(
   
-  cutoff = c(30, 60, 90, 180),
+  cutoff = cutoff_list,
   
   weighting = c(
     "constant",

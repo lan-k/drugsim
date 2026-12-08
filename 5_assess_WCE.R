@@ -14,7 +14,7 @@ library(survival)
 
 fit_wce_grid <- function(
     dat,
-    candidate_cutoffs = c(30, 60, 90, 180),
+    candidate_cutoffs = c(30, 60, 90, 120, 180, 360),
     nknots = 1:3,
     constrained = FALSE
 ) {
@@ -431,7 +431,7 @@ run_full_simulation <- function(
     reps = 500,
     n = 500,
     max_time = 462,
-    candidate_cutoffs = c(30, 60, 90, 180),
+    candidate_cutoffs = cutoff_list,
     base_seed = 100000
 ) {
   
@@ -506,7 +506,7 @@ run_full_simulation <- function(
 # ------------------------------------------------------------
 
 results_test <- run_full_simulation(
-  reps = 200
+  reps = 50
 )
 results = results_test
 

@@ -16,7 +16,8 @@ tail_days = 0 #incorporate into the code
 
 fit_wce_grid <- function(
     dat,
-    candidate_cutoffs = c(30, 60, 90, 180),
+    candidate_cutoffs = c(30,  90,  180, 360),
+    #cutoff_list, deliberately miss some of the true cutoffs
     nknots = 1:3,
     constrained = FALSE
 ) {
@@ -510,7 +511,7 @@ run_full_simulation <- function(
 # ------------------------------------------------------------
 
 results_test_fft <- run_full_simulation(
-  reps = 200
+  reps = 10
 )
 
 results = results_test_fft
